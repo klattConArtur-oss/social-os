@@ -1,0 +1,11 @@
+body { margin: 0; background: #fbfaf7; color: #1d1b18; font: 17px/1.6 Georgia, serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 2rem; margin: 0.5em 0 0.2em; }
+h2 { font-size: 1.2rem; margin-top: 2em; }
+a { color: #7a4b16; }
+hr { border: 0; border-top: 1px solid #ddd6ca; margin: 3em 0 1em; }
+@media (prefers-color-scheme: dark) {
+  body { background: #171614; color: #ece8e1; }
+  a { color: #e0a964; }
+  hr { border-top-color: #3a3631; }
+}
