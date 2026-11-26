@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Social OS – connecting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Social OS</h1>
+<p id="msg">Returning to Social OS on this computer …</p>
+</main>
+<script>
+// Hands the one-time authorization code to the local Social OS app.
+// The code is useless without the client secret, which never leaves the owner's computer.
+(function () {
+  var allowed = /^[A-Za-z0-9_\-.*~!%]*$/;
+  var p = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['code', 'state', 'scopes', 'error', 'error_description'].forEach(function (k) {
+    var v = p.get(k);
+    if (v !== null && v.length < 2048) out.set(k, v);
+  });
+  var platform = (p.get('platform') || 'tiktok').toLowerCase();
+  if (!/^(tiktok|instagram|youtube)$/.test(platform)) platform = 'tiktok';
+  history.replaceState(null, '', location.pathname);
+  location.replace('http://localhost:7500/social/' + platform + '/callback?' + out.toString());
+})();
+</script>
+</body>
+</html>
